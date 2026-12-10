@@ -140,12 +140,37 @@ These issues were addressed through debugging, configuration corrections and imp
 
 ## Screenshots
 
-- Application output
-- Automated test results
-- Successful GitHub Actions workflow
-- Docker Hub image tags
-- Running Docker container
-- Successful PowerShell automatic deployment
+## Screenshots
+
+### 1. CineBook Application Homepage
+
+![Homepage](screenshots/homepage.png)
+
+
+### 2. Booking Confirmation
+
+![Booking Confirmation](screenshots/booking-confirmation.png)
+
+### 3. Automated Test Results
+
+![Automated Testing](screenshots/automated-tests.png)
+
+### 4. Successful GitHub Actions CI/CD Pipeline
+
+![GitHub Actions](screenshots/github-actions.png)
+
+### 5. Docker Hub Image Publishing
+
+![Docker Hub](screenshots/docker-hub.png)
+
+### 6. Running Docker Container
+
+![Docker Container](screenshots/docker-container.png)
+
+### 7. PowerShell Automatic Deployment
+
+![Automatic Deployment](screenshots/auto-deployment.png)
+
 
 ## Learning Outcomes
 
