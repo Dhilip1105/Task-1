@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <a class="logo" href="#">🎬 Cine<span>Book</span></a>
+        <nav>
+            <a href="#movies">Movies</a>
+            <a href="#bookings">My Bookings</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="tag">THE CINEMA EXPERIENCE</div>
+        <h1>Big Screen.<br><span>Bigger Experience.</span></h1>
+        <p>Discover movies, choose your seats and book your tickets.</p>
+        <a href="#movies" class="btn">Explore Movies →</a>
+    </section>
+
+    <main>
+        <section id="movies">
+            <div class="section-heading">
+                <h2>Now Showing</h2>
+                <input type="search" id="search" placeholder="Search movies...">
+                <select id="language">
+                    <option value="All">All Languages</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="English">English</option>
+                </select>
+            </div>
+
+            <div id="movie-list" class="movie-grid"></div>
+        </section>
+
+        <section id="booking-section" class="booking-panel" hidden>
+            <h2 id="selected-movie"></h2>
+
+            <div class="booking-options">
+                <label>
+                    Show Date
+                    <input type="date" id="show-date">
+                </label>
+
+                <label>
+                    Show Time
+                    <select id="show-time">
+                        <option>10:00 AM</option>
+                        <option>02:00 PM</option>
+                        <option>06:00 PM</option>
+                        <option>09:30 PM</option>
+                    </select>
+                </label>
+            </div>
+
+            <h3>Select Your Seats</h3>
+
+            <div class="screen">SCREEN THIS WAY</div>
+
+            <div id="seat-grid" class="seat-grid"></div>
+
+            <div class="legend">
+                <span>⬜ Available</span>
+                <span>🟩 Selected</span>
+                <span>🟥 Booked</span>
+            </div>
+
+            <div class="booking-summary">
+                <div>
+                    <p id="seat-count">0 tickets selected</p>
+                    <h2 id="total-price">₹0</h2>
+                </div>
+
+                <button id="confirm-btn" class="btn">
+                    Confirm Booking
+                </button>
+            </div>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section id="bookings">
+            <h2>My Bookings</h2>
+            <div id="booking-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>CineBook © 2026 | Developed by Dhilip C</p>
+        <p>Elevate Labs - DevOps Internship Task 1</p>
+        <p>Node.js • Docker • GitHub Actions</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
