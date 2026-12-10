@@ -83,11 +83,13 @@ docker run -d -p 3000:3000 --name cinebook-container dhilip11/cinebook:latest
 powershell -ExecutionPolicy RemoteSigned -File .\auto-deploy.ps1
 ```
 
-The PowerShell script checks Docker Hub every 60 seconds and automatically replaces the existing container when a new image is available.
+The PowerShell script checks Docker Hub every 60 seconds, compares image IDs and automatically replaces the existing container when a new image is available.
+
+It also performs an application health check after deployment.
 
 Docker Desktop and the script must remain running.
 
-Why PowerShell Instead of a Self-Hosted GitHub Runner?
+## Why PowerShell Instead of a Self-Hosted GitHub Runner?
 
 Initially, I considered using a GitHub Actions self-hosted runner to automate local Docker container deployment.
 
@@ -95,47 +97,25 @@ However, since my internship repository is public, connecting a self-hosted runn
 
 Therefore, I selected a PowerShell-based polling mechanism as an alternative for the local deployment stage.
 
-Reasons for Choosing PowerShell
+### Reasons for Choosing PowerShell
 
-Allows the GitHub repository to remain public.
+- Allows the GitHub repository to remain public.
+- Avoids connecting my personal computer directly to a self-hosted GitHub Actions runner.
+- Automatically detects and pulls updated Docker images.
+- Automatically replaces outdated containers.
+- Provides application health verification.
+- Requires no additional hosting infrastructure or paid tools.
+- Offers a simple and lightweight deployment mechanism.
 
-Avoids connecting my personal computer directly to a self-hosted GitHub Actions runner.
+### Comparison
 
-Automatically detects and pulls updated Docker images.
-
-Automatically replaces outdated containers.
-
-Provides application health verification.
-
-Requires no additional hosting infrastructure or paid tools.
-
-Offers a simple and lightweight deployment mechanism.
-
-Comparison
-
-Self-Hosted Runner
-
-PowerShell Script
-
-Executes GitHub workflow jobs locally
-
-Executes predefined local deployment commands
-
-Requires runner registration
-
-No runner registration required
-
-Event-driven deployment
-
-Polling-based deployment
-
-Requires careful security configuration for public repositories
-
-Limits execution to the configured deployment script
-
-Runner must remain online
-
-Script must remain running
+| Self-Hosted Runner | PowerShell Script |
+|---|---|
+| Executes GitHub workflow jobs locally | Executes predefined local deployment commands |
+| Requires runner registration | No runner registration required |
+| Event-driven deployment | Polling-based deployment |
+| Requires careful security configuration for public repositories | Limits execution to the configured deployment script |
+| Runner must remain online | Script must remain running |
 
 GitHub-hosted runners are still used for automated testing, Docker image building and publishing. PowerShell replaces only the self-hosted runner requirement for local container deployment.
 
@@ -154,34 +134,36 @@ The following repository secrets are used for Docker Hub authentication:
 - Docker port allocation conflict.
 - PowerShell script file path error.
 - Docker image availability issue.
+- Security considerations when using self-hosted runners with public repositories.
 
-These issues were resolved by troubleshooting configuration settings, container ports, file paths and Docker Hub image tags.
+These issues were addressed through debugging, configuration corrections and implementing an alternative local deployment mechanism.
 
 ## Screenshots
-
-Add screenshots of:
 
 - Application output
 - Automated test results
 - Successful GitHub Actions workflow
 - Docker Hub image tags
-- Automatic deployment output
+- Running Docker container
+- Successful PowerShell automatic deployment
 
 ## Learning Outcomes
 
 - Understood CI/CD concepts.
 - Learned GitHub Actions workflows, jobs and steps.
+- Understood GitHub-hosted and self-hosted runners.
 - Implemented automated application testing.
 - Learned Docker containerization and image publishing.
 - Configured secure credential management.
-- Implemented automatic local container deployment.
+- Implemented polling-based automatic deployment.
+- Understood deployment security considerations.
 - Gained practical debugging and troubleshooting experience.
 
 ## Task Outcome
 
 Successfully implemented an automated CI/CD pipeline that tests, builds and publishes Docker images to Docker Hub, with automatic local container deployment using PowerShell.
 
-The application is a demonstration with in-memory booking storage. Automatic rollback is not implemented.
+The application is a demonstration with in-memory booking storage. Automatic rollback and zero-downtime deployment are not implemented.
 
 ## Repository Links
 
