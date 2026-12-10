@@ -87,6 +87,60 @@ The PowerShell script checks Docker Hub every 60 seconds and automatically repla
 
 Docker Desktop and the script must remain running.
 
+Why PowerShell Instead of a Self-Hosted GitHub Runner?
+
+Initially, I considered using a GitHub Actions self-hosted runner to automate local Docker container deployment.
+
+However, since my internship repository is public, connecting a self-hosted runner to my personal computer introduces potential security risks. Depending on workflow configuration, untrusted workflow code could gain access to the local system.
+
+Therefore, I selected a PowerShell-based polling mechanism as an alternative for the local deployment stage.
+
+Reasons for Choosing PowerShell
+
+Allows the GitHub repository to remain public.
+
+Avoids connecting my personal computer directly to a self-hosted GitHub Actions runner.
+
+Automatically detects and pulls updated Docker images.
+
+Automatically replaces outdated containers.
+
+Provides application health verification.
+
+Requires no additional hosting infrastructure or paid tools.
+
+Offers a simple and lightweight deployment mechanism.
+
+Comparison
+
+Self-Hosted Runner
+
+PowerShell Script
+
+Executes GitHub workflow jobs locally
+
+Executes predefined local deployment commands
+
+Requires runner registration
+
+No runner registration required
+
+Event-driven deployment
+
+Polling-based deployment
+
+Requires careful security configuration for public repositories
+
+Limits execution to the configured deployment script
+
+Runner must remain online
+
+Script must remain running
+
+GitHub-hosted runners are still used for automated testing, Docker image building and publishing. PowerShell replaces only the self-hosted runner requirement for local container deployment.
+
+This approach is suitable for a local learning environment, although it still requires trusted Docker images and a running computer.
+
 ## GitHub Secrets
 
 The following repository secrets are used for Docker Hub authentication:
